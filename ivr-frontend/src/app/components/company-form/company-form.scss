@@ -1,0 +1,237 @@
+// /* Center the card */
+// .company-card {
+//   max-width: 700px;
+//   margin: 50px auto;
+//   padding: 30px;
+//   background-color: #ffffff;
+//   border-radius: 12px;
+//   box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+//   font-family: 'Arial', sans-serif;
+//   transition: transform 0.3s ease, box-shadow 0.3s ease;
+// }
+
+// /* Hover effect on card */
+// .company-card:hover {
+//   transform: translateY(-5px);
+//   box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+// }
+
+// /* Form title */
+// .company-card h2 {
+//   text-align: center;
+//   margin-bottom: 25px;
+//   color: #333;
+//   font-weight: 600;
+// }
+
+// /* Form labels */
+// .company-card label {
+//   display: block;
+//   margin-bottom: 5px;
+//   font-weight: 500;
+//   color: #555;
+// }
+
+// /* Form inputs */
+// .company-card input[pInputText] {
+//   width: 100%;
+//   padding: 10px 12px;
+//   border: 1px solid #ccc;
+//   border-radius: 6px;
+//   outline: none;
+//   transition: border-color 0.3s ease, box-shadow 0.3s ease;
+// }
+
+// .company-card input[pInputText]:focus {
+//   border-color: #007ad9;
+//   box-shadow: 0 0 5px rgba(0, 122, 217, 0.3);
+// }
+
+// /* Responsive grid spacing */
+// .company-card .grid {
+//   gap: 15px;
+// }
+
+// .company-card .col-6 {
+//   width: 100%;
+// }
+
+// @media(min-width: 600px) {
+//   .company-card .col-6 {
+//     width: 48%;
+//   }
+// }
+
+// /* Submit button */
+// .company-card button[pButton] {
+//   display: block;
+//   width: 100%;
+//   background-color: #007ad9;
+//   border: none;
+//   color: #fff;
+//   padding: 12px;
+//   border-radius: 6px;
+//   font-size: 1rem;
+//   font-weight: 600;
+//   cursor: pointer;
+//   transition: background-color 0.3s ease, transform 0.2s ease;
+// }
+
+// .company-card button[pButton]:hover {
+//   background-color: #005fa3;
+//   transform: translateY(-2px);
+// }
+
+// /* Margin bottom utility */
+// .mb-3 {
+//   margin-bottom: 15px;
+// }
+
+// .mt-3 {
+//   margin-top: 15px;
+// }
+
+.company-card {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Form landscape layout */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px; /* 🔥 Columns ke beech ka gap */
+}
+
+/* Each column item */
+.col-6 {
+  flex: 1 1 calc(50% - 25px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Label aur input ke beech ka gap */
+.company-card label {
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* Input box style + inner padding */
+.company-card input[pInputText] {
+  width: 100%;
+  padding: 12px 14px; /* 🔥 Input ke andar ka gap */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.3s ease;
+  font-size: 15px;
+}
+
+.company-card input[pInputText]:focus {
+  border-color: #007ad9;
+  box-shadow: 0 0 5px rgba(0, 122, 217, 0.3);
+}
+
+/* Button */
+button[pButton] {
+  display: block;
+  width: 100%;
+  background-color: #007ad9;
+  border: none;
+  color: #fff;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button[pButton]:hover {
+  background-color: #005fa3;
+  transform: translateY(-2px);
+}
+
+/* Table */
+.company-table {
+  margin-top: 30px;
+  border-top: 2px solid #007ad9;
+  padding-top: 15px;
+}
+
+.company-table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.company-table th,
+.company-table td {
+  border: 1px solid #ddd;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.company-table th {
+  background-color: #007ad9;
+  color: #fff;
+}
+
+.company-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.required {
+  color: red;
+  margin-left: 4px;
+}
+
+.error {
+  color: #d9534f;
+  font-size: 13px;
+  margin-top: 4px;
+  display: block;
+}
+
+
+.toggle-btn {
+  width: 100%;
+  background: #0d6efd;
+  color: #fff;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 20px 0;
+  text-align: center;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-btn:hover {
+  background: #0b5ed7;
+  transform: translateY(-2px);
+}
+
+.toggle-btn span {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+}
+
+.search-box {
+  width: 250px;      // 🔥 box small ho jayega
+  padding: 6px 10px;
+  font-size: 14px;
+}

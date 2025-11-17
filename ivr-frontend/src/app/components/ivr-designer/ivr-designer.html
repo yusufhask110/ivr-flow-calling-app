@@ -1,0 +1,198 @@
+ 
+  <div id="reson"> 
+  
+ <!-- <div class="p-field">
+  <label for="companySearch">Select Company</label> -->
+
+  <!-- <p-autoComplete
+    inputId="companySearch"
+  [(ngModel)]="selectedCompanyName"  
+    [suggestions]="filteredCompanies"
+    field="appName"
+    (completeMethod)="searchCompany($event)"
+    placeholder="Search or Select Company"
+    [dropdown]="true"
+    (onSelect)="onCompanySelect($event)"
+  > -->
+     <!-- Dropdown list me company name show kare  -->
+    <!-- <ng-template let-company pTemplate="item">
+      {{ company.appName }}
+    </ng-template>  -->
+
+    <!-- Input box me selected name show kare -->
+     <!-- <ng-template let-company pTemplate="selectedItem">
+      {{ company?.appName }}
+    </ng-template> 
+  </p-autoComplete>
+</div>  -->
+
+<!-- ✅ Selected Company Info -->
+<!-- <div *ngIf="selectedCompany" class="mt-3">
+  <h4>Selected: {{ selectedCompany.appName }}</h4>
+
+</div> -->
+
+<!-- <div class="main-container"> -->
+  <!--  Left Sidebar -->
+  <!-- <app-left-sidebar
+    [controls]="sidebarControls"
+    (add)="addControl($event)"
+  ></app-left-sidebar> -->
+
+  <!--  Center Content -->
+  <!-- <app-ivr-center
+    [ivrFlow]="ivrFlow"
+    (edit)="editControl($event)"
+    (delete)="deleteControl($event)"
+      (companySelected)="onCompanySelected($event)" 
+  ></app-ivr-center> -->
+
+  <!--  Right Panel -->
+  <!-- <app-right-panel
+    *ngIf="selectedControl"
+    [control]="selectedControl"
+    (update)="updateTime($event)"
+  ></app-right-panel>
+</div> -->
+ </div> 
+<!------------------------ single componets------------------ -->
+
+<!---------------------------------------------- Left sidebar------------------------- -->
+
+<div class="main-container">
+
+  <div class="left-panel">
+    <h3>IVR Controls</h3>
+    <div *ngFor="let ctrl of sidebarControls" class="control-btn">
+
+
+
+
+
+
+
+
+      
+      
+
+
+      
+      <button
+        pButton
+        type="button"
+         [label]=   "ctrl.id +' '+ ctrl.name" 
+        class="w-full"
+        (click)="addControl(ctrl)"
+      ></button>
+    </div>
+  </div>
+
+  <!----------------------------------- CENTER PANEL----------------------------------- -->
+  <div class="center-panel">
+    <!-- <h3>IVR Center</h3> -->
+
+
+    <div class="top-bar">
+      <p-autoComplete
+        inputId="companySearch"
+        [(ngModel)]="selectedCompanyName"
+        [suggestions]="filteredCompanies"
+        field="appName"
+        (completeMethod)="searchCompany($event)"
+        placeholder="Search or Select Company"
+        [dropdown]="true"
+        (onSelect)="onCompanySelect($event)"
+      >
+        <ng-template let-company pTemplate="item">
+          {{ company.appName }}
+        </ng-template>
+     <div *ngFor="let ctrl of ivrFlow">
+  <span>{{ ctrl.controlNumber }}.</span> {{ ctrl.name }} - {{ ctrl.desc }}
+</div>
+    
+      </p-autoComplete>
+
+      <!--  Backend Save Button -->
+      <button
+        pButton
+        class="p-button-success save-btn"
+        label="Save"
+      
+        (click)="save()"
+
+         [disabled]="!isAllControlsValid()"
+      ></button>
+    </div>
+
+    <div *ngIf="selectedCompany" class="mt-2 selected-info">
+      <b>Selected:</b> {{ selectedCompany.appName }}
+    </div>
+    
+
+    <div
+      cdkDropList
+      [cdkDropListData]="ivrFlow"
+      (cdkDropListDropped)="drop($event)"
+      class="flow-list"
+    >
+    
+      <!-- <div *ngFor="let flow of ivrFlow" cdkDrag class="flow-card"> -->
+        <div *ngFor="let flow of ivrFlow; let i = index" cdkDrag class="flow-card">
+        <div class="flow-content">
+     <b>
+        <span class="serial-number">{{ i + 1 }}</span>
+      . {{ flow.name }}</b> - {{ flow.desc }}
+  <span *ngIf="flow.time">({{ flow.time }}m)</span>
+       
+          
+        </div>
+
+        <div class="flow-actions">
+          <button
+            pButton
+            icon="pi pi-pencil"
+             [ngClass]="getEditButtonClass(flow)"
+      class="p-button-rounded p-button-sm"
+      (click)="editControl(flow)"
+          ></button>
+          <button
+            pButton
+            icon="pi pi-trash"
+            class="p-button-rounded p-button-danger p-button-sm"
+            (click)="deleteControl(flow)"
+          ></button>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!----------------------------------------- RIGHT PANEL----------------------------- -->
+
+  <div class="right-panel" *ngIf="selectedControl">
+    <h3>Edit Control</h3>
+    <p><b>{{ selectedControl.name }}</b></p>
+
+    <label>Prompt Text</label>
+    <input type="text" [(ngModel)]="tempDesc" pInputText class="w-full" />
+
+    <!-- Wait control -->
+    <div *ngIf="selectedControl.name === 'Wait'; else numberField">
+      <label>Time (Mint)</label>
+      <input type="number" [(ngModel)]="tempTime" pInputText class="w-full" />
+    </div>
+
+    <!-- Number input -->
+    <ng-template #numberField>
+      <label>Enter Value (number)</label>
+      <input type="number" [(ngModel)]="tempNumber" pInputText class="w-full" />
+    </ng-template>
+
+    <!-- Local Save Button -->
+    <button pButton type="button" label="Save" class="mt-3" (click)="saveLocal()"></button>
+  </div>
+</div>
+
+
+

@@ -1,0 +1,17 @@
+:host {
+  display: block;
+  background-color: #f0f0f0;
+  padding: 15px;
+  border-right: 1px solid #ccc;
+  box-shadow: 1px 0 5px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+}
+
+h3 {
+  margin-bottom: 10px;
+}
+
+button.w-full {
+  width: 100%;
+  margin-bottom: 8px;
+}

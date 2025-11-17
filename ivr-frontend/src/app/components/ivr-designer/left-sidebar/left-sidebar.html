@@ -1,0 +1,11 @@
+<p>left-sidebar works!</p>
+<h3 class="mb-3">IVR Controls</h3>
+<div *ngFor="let ctrl of controls" class="mb-2">
+  <button
+    pButton
+    type="button"
+    label="{{ ctrl.name }}"
+    class="w-full"
+    (click)="onAdd(ctrl)"
+  ></button>
+</div>

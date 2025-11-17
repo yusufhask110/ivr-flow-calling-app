@@ -1,0 +1,41 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  padding: 15px;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px;
+  background-color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.small-icon .p-button-icon {
+  font-size: 0.8rem;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+//
+.card {
+  margin: 6px 0;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  cursor: grab;
+}
+
+.cdk-drag-preview {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  border-radius: 6px;
+}
+
+

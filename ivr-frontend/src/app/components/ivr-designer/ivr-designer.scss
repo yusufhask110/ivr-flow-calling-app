@@ -1,0 +1,198 @@
+// .main-container {
+//   display: grid;
+//   grid-template-columns: 200px 1fr 400px; /* sidebar, center, right panel */
+//   height: 100vh; /* full height */
+//   gap: 10px; /* spacing between columns */
+//   font-family: Arial, sans-serif;
+// }
+
+// /* Sidebar */
+// .sidebar {
+//   background-color: #f0f0f0;
+//   padding: 15px;
+//   border-right: 1px solid #ccc;
+//   overflow-y: auto; /* scroll if content exceeds height */
+//   box-shadow: 1px 0 5px rgba(0,0,0,0.1);
+// }
+
+// /* Center IVR Flow */
+// .center {
+//   background-color: #fff;
+//   padding: 15px;
+//   display: flex;
+//   flex-direction: column;
+//   gap: 10px;
+//   overflow-y: auto; /* vertical scroll */
+//   height: 100%; /* fill grid row */
+// }
+
+// /* Right Edit Panel */
+// .right-panel {
+//   background-color: #fafafa;
+//   padding: 15px;
+//   border-left: 1px solid #ccc;
+//   box-shadow: -1px 0 5px rgba(0,0,0,0.05);
+//   overflow-y: auto; /* scroll if content exceeds height */
+// }
+
+// /* Cards for IVR Flow */
+// .card {
+//   border: 1px solid #ddd;
+//   border-radius: 6px;
+//   padding: 10px;
+//   background-color: #fff;
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+//   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+//   flex-shrink: 0; /* prevent shrinking when scrolling */
+// }
+
+// /* Buttons full width in sidebar */
+// button.w-full {
+//   width: 100%;
+// }
+
+// /* Small icon buttons for edit/delete */
+// .small-icon .p-button-icon {
+//   font-size: 0.8rem; /* smaller size */
+//   width: 1.2rem;
+//   height: 1.2rem;
+// }
+
+// /* Utility spacing */
+// .mb-2 {
+//   margin-bottom: 8px;
+// }
+
+// /* Optional: fix icons disappearing on scroll (flex container) */
+// .center .card .flex {
+//   flex-shrink: 0;
+// }
+
+
+// .main-container {
+//   display: grid;
+//   grid-template-columns: 200px 1fr 400px; /* sidebar, center, right panel */
+//   height: 100vh; /* full height */
+//   gap: 10px; /* space between columns */
+//   font-family: Arial, sans-serif;
+// }
+
+// /* Extra spacing and alignment */
+// .mt-3 {
+//   margin-top: 15px;
+// }
+
+.main-container {
+  display: grid;
+  grid-template-columns: 220px 1fr 300px;
+  height: 100vh;
+  gap: 10px;
+  font-family: Arial, sans-serif;
+}
+
+/* LEFT SIDEBAR */
+.left-panel {
+  background-color: #f8f8f8;
+  padding: 15px;
+  border-right: 1px solid #ccc;
+  box-shadow: 1px 0 4px rgba(0, 0, 0, 0.05);
+  overflow-y: auto;
+}
+
+.left-panel h3 {
+  margin-bottom: 10px;
+}
+
+.control-btn {
+  margin-bottom: 10px;
+}
+
+/* CENTER PANEL */
+.center-panel {
+  background-color: #fff;
+  padding: 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.save-btn {
+  height: 38px;
+}
+
+.selected-info {
+  margin-bottom: 10px;
+}
+
+.flow-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Individual Control Card */
+.flow-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 6px;
+  padding: 10px 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  cursor: grab;
+}
+
+.flow-card:active {
+  cursor: grabbing;
+}
+
+.flow-content {
+  flex-grow: 1;
+}
+
+.flow-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Drag Preview */
+.cdk-drag-preview {
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* RIGHT PANEL */
+.right-panel {
+  background-color: #fafafa;
+  padding: 15px;
+  border-left: 1px solid #ccc;
+  box-shadow: -1px 0 4px rgba(0, 0, 0, 0.05);
+  overflow-y: auto;
+}
+
+input {
+  width: 100%;
+}
+
+.mt-3 {
+  margin-top: 10px;
+}
+
+.mt-2 {
+  margin-top: 8px;
+}
+.serial-number {
+  color: green;
+  font-weight: bold;
+  margin-right: 5px;
+}

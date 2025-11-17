@@ -1,0 +1,12 @@
+<p>right-panel works!</p>
+<h3>Edit Control</h3>
+<p><b>{{ control.name }}</b></p>
+
+<label>Time (sec)</label>
+<input
+  type="number"
+  [(ngModel)]="control.time"
+  (change)="onUpdate()"
+  pInputText
+/>
+<button pButton type="button" label="Save" class="mt-3"></button>

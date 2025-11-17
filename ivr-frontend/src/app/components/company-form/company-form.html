@@ -1,0 +1,154 @@
+<div>
+<!-- <div class="company-card">
+  <h2>Insurance Company Form</h2>
+  <form [formGroup]="companyForm" (ngSubmit)="onSubmit()">
+    <div class="p-fluid grid">
+      <div class="col-6 mb-3">
+        <label>App Name</label>
+        <input pInputText formControlName="appName" />
+      </div>
+      <div class="col-6 mb-3">
+        <label>Environment</label>
+        <input pInputText formControlName="environment" />
+      </div>
+      <div class="col-6 mb-3">
+        <label>Purpose</label>
+        <input pInputText formControlName="purpose" />
+      </div>
+      <div class="col-6 mb-3">
+        <label>App Type</label>
+        <input pInputText formControlName="appType" />
+      </div>
+      <div class="col-6 mb-3">
+        <label>Insurance</label>
+        <input pInputText formControlName="insurance" />
+      </div>
+      <div class="col-6 mb-3">
+        <label>Insurance Contact</label>
+        <input pInputText formControlName="insuranceContact" />
+      </div>
+    </div>
+    <button pButton type="submit" label="Save Company" class="mt-3"></button>
+  </form>
+</div> -->
+</div>
+<!--------------------------------- ivr configuration------------------------  -->
+
+<div class="company-card">
+  <h2>IVR Configuration</h2>
+
+  <!-- Form -->
+  <form [formGroup]="companyForm" (ngSubmit)="onSubmit()">
+    <div class="p-fluid grid form-row">
+      <div class="col-6 mb-3">
+        <label>App Name</label>
+        <input pInputText formControlName="appName" />
+      </div>
+      <div class="col-6 mb-3">
+        <label>Environment</label>
+        <input pInputText formControlName="environment" />
+
+ 
+
+      </div>
+      <div class="col-6 mb-3">
+        <label>Purpose</label>
+        <input pInputText formControlName="purpose" />
+      </div>
+      <div class="col-6 mb-3">
+        <label>App Type</label>
+        <input pInputText formControlName="appType" />
+      </div>
+      <div class="col-6 mb-3">
+        <label>Insurance</label>
+        <input pInputText formControlName="insurance" />
+      </div>
+      <div class="col-6 mb-3">
+        <label>Insurance Contact</label>
+       <input pInputText formControlName="insuranceContact" (blur)="onFieldBlur('insuranceContact')" />
+<small class="error" *ngIf="isFieldInvalid('insuranceContact')">
+  insuranceContact is required.
+</small>
+      </div>
+    </div>
+  <br/>
+  <br/>
+    <button pButton type="submit" label="Submit " class="mt-3"></button>
+  </form>
+
+<button 
+  class="toggle-btn"
+  type="button"
+  (click)="toggleList()">
+
+  {{ showList ? '⬆ Hide List' : '⬇ Show Company List' }}
+
+</button>
+    <br/>
+    <br/>
+    <br/>
+  <!-- Table after save -->
+ 
+
+
+<div *ngIf="showList" class="company-table mt-4">
+
+  <!-- Search Bar -->
+<div class="search-box mb-3">
+    <input 
+      pInputText
+      type="text"
+      placeholder="Search anything..."
+      [(ngModel)]="searchText"
+      (input)="onSearch()"
+    />
+  </div>
+
+  <div *ngIf="companies.length > 0" class="company-table mt-4">
+      <!-- Search Bar -->
+
+  
+    <h3>Saved Companies</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <!-- <th> Id</th> -->
+          <th>App Name</th>
+          <th>Environment</th>
+          <th>Purpose</th>
+          <th>App Type</th>
+          <th>Insurance</th>
+          <th>Contact</th>
+            <th style="text-align: right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+       <tr *ngFor="let company of filteredCompanies">
+      <!-- <td>{{company.id}}</td> -->
+          <td>{{ company.appName }}</td>
+          <td>{{ company.environment }}</td>
+          <td>{{ company.purpose }}</td>
+          <td>{{ company.appType }}</td>
+          <td>{{ company.insurance }}</td>
+          <td>{{ company.insuranceContact }}</td>
+
+          <td class="action-buttons">
+
+        <button class="btn-edit" (click)="editCompany(company)">✏️</button>
+
+        <button class="btn-delete" (click)="deleteCompany(company.id)">🗑️</button>
+
+
+      </td>
+  
+
+      
+        </tr>
+      </tbody>
+    </table>
+
+    
+  </div>
+</div>
+</div>
