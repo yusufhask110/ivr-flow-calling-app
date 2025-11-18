@@ -10,7 +10,15 @@ builder.Services.AddScoped<CompanyRepository>();
 
 builder.Services.AddScoped<IVRFlowRepository>();
 
+var builder = WebApplication.CreateBuilder(args);
 
+// PORT from hosting platform
+var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
+
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.ListenAnyIP(int.Parse(port));
+});
 
 builder.Services.AddCors(options =>
 {
